@@ -1,0 +1,112 @@
+/* Hallmark v2.0.0 · theme: midnight (same tokens as the programme page) · print pieces: a share card and a letter poster that send people to the programme by QR */
+/* critique: the QR must win the page; everything else is quiet navy, one gold line and the two marks. */
+
+:root {
+  --color-paper: oklch(17% 0.05 262);
+  --color-paper-2: oklch(21% 0.055 262);
+  --color-ink: oklch(97% 0.01 250);
+  --color-ink-2: oklch(89% 0.03 250);
+  --color-muted: oklch(76% 0.035 256);
+  --color-rule-2: oklch(45% 0.06 262);
+  --color-accent: oklch(82% 0.11 85);
+  --color-accent-2: oklch(70% 0.11 80);
+  --color-accent-ink: oklch(18% 0.05 262);
+  --color-white: oklch(100% 0 0);
+  --color-shade: oklch(12% 0.045 262 / 0.55);
+  --color-shade-0: oklch(17% 0.05 262 / 0);
+  --color-glow: oklch(85% 0.12 85 / 0.35);
+  --font: "Mona Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow-x: clip; }
+body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+
+.piece { position: relative; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.piece__bg { position: absolute; left: 0; right: 0; top: 0; z-index: -1; }
+.piece__bg img { width: 100%; height: 100%; object-fit: cover; opacity: 0.5; display: block; }
+.piece__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, var(--color-shade), var(--color-shade-0) 30%, var(--color-paper) 100%); }
+
+.logos { display: flex; align-items: center; justify-content: center; }
+.logos__sep { width: 1px; align-self: stretch; background: var(--color-rule-2); }
+.logos img { display: block; height: auto; }
+
+.title { font-weight: 300; font-stretch: 125%; letter-spacing: -0.015em; line-height: 1.02; overflow-wrap: break-word; min-width: 0; }
+.gen { font-weight: 400; font-stretch: 112%; color: var(--color-accent); line-height: 1.1; }
+.date { font-weight: 500; color: var(--color-ink); border: 2px solid var(--color-accent-2); border-radius: 999px; }
+
+.qr {
+  position: relative;
+  background: var(--color-white);
+  display: grid; place-items: center;
+  box-shadow: 0 0 0 4px var(--color-accent), 0 0 80px 10px var(--color-glow);
+}
+.qr img { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+.qr span { position: absolute; color: var(--color-accent-ink); font-weight: 600; }
+.qr img + span { display: none; }
+
+.cta { font-weight: 600; color: var(--color-ink); line-height: 1.2; }
+.cta b { color: var(--color-accent); font-weight: 600; }
+.help { color: var(--color-ink-2); }
+.school { color: var(--color-muted); }
+
+/* ---------- Versión para imprimir: fondo blanco, poca tinta ---------- */
+.light {
+  --color-paper: oklch(100% 0 0);
+  --color-ink: oklch(24% 0.07 262);
+  --color-ink-2: oklch(36% 0.06 262);
+  --color-muted: oklch(50% 0.04 262);
+  --color-rule-2: oklch(80% 0.02 262);
+  --color-accent: oklch(62% 0.11 80);
+  --color-accent-2: oklch(72% 0.1 82);
+  --color-glow: oklch(100% 0 0 / 0);
+  --color-paper-0: oklch(100% 0 0 / 0);
+}
+.light { background: var(--color-paper); color: var(--color-ink); }
+/* La sala con butacas, aclarada para gastar poca tinta, fundida hacia el blanco */
+.light .piece__bg img { opacity: 0.34; filter: saturate(0.7); }
+.light .piece__bg::after { background: linear-gradient(to bottom, var(--color-paper-0) 0%, var(--color-paper-0) 45%, var(--color-paper) 100%); }
+.light .logos { background: var(--color-paper); border-radius: 22px; box-shadow: 0 0 0 2px var(--color-accent-2); }
+.light.card .logos { padding: 18px 34px; }
+.light.poster .logos { padding: 22px 42px; }
+.light.card .piece__bg { height: 860px; }
+.light.poster .piece__bg { height: 1080px; }
+.light .piece { border: 3px solid var(--color-accent-2); outline: 1px solid var(--color-accent-2); outline-offset: -22px; }
+.light .qr { box-shadow: 0 0 0 3px var(--color-accent-2); }
+.light .title { font-weight: 300; }
+
+/* ---------- Tarjeta 1080 x 1350 ---------- */
+.card { width: 1080px; height: 1350px; padding: 64px 72px 56px; }
+.card .piece__bg { height: 620px; }
+.card .logos { gap: 32px; }
+.card .logos__escudo { width: 120px; }
+.card .logos__slep { width: 200px; }
+.card .title { font-size: 112px; margin-top: 44px; }
+.card .gen { font-size: 52px; margin-top: 10px; }
+.card .date { font-size: 28px; padding: 12px 30px; margin-top: 26px; }
+.card .qr { width: 400px; height: 400px; border-radius: 28px; padding: 22px; margin-top: 52px; }
+.card .qr span { font-size: 28px; }
+.card .cta { font-size: 40px; margin-top: 44px; }
+.card .help { font-size: 24px; margin-top: 12px; }
+.card .school { font-size: 22px; margin-top: auto; }
+
+/* ---------- Póster carta 1275 x 1650 (se exporta al doble) ---------- */
+.poster { width: 1275px; height: 1650px; padding: 80px 90px 70px; }
+.poster .piece__bg { height: 820px; }
+.poster .logos { gap: 40px; }
+.poster .logos__escudo { width: 150px; }
+.poster .logos__slep { width: 250px; }
+.poster .title { font-size: 150px; margin-top: 60px; }
+.poster .gen { font-size: 68px; margin-top: 12px; }
+.poster .date { font-size: 34px; padding: 14px 36px; margin-top: 32px; }
+.poster .qr { width: 520px; height: 520px; border-radius: 34px; padding: 28px; margin-top: 64px; }
+.poster .qr span { font-size: 34px; }
+.poster .cta { font-size: 54px; margin-top: 52px; }
+.poster .steps { display: flex; gap: 46px; justify-content: center; margin-top: 30px; font-size: 27px; color: var(--color-ink-2); }
+.poster .steps li { list-style: none; display: flex; align-items: center; gap: 14px; }
+.poster .steps i { font-style: normal; width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--color-accent); color: var(--color-accent); display: grid; place-items: center; font-weight: 600; }
+.poster .school { font-size: 24px; margin-top: auto; }
+
+/* Título largo: Ceremonia de Transición */
+.card .title--long { font-size: 88px; margin-top: 34px; }
+.poster .title--long { font-size: 116px; margin-top: 36px; }
