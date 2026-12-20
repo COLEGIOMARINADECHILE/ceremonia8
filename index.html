@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100,400;100,500;100,600;125,300;125,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="SUBIR 1 de 3/styles.css">
+  <link rel="stylesheet" href="styles.css">
   <noscript><style>.cine, .skip { display: none !important; } .enter, .reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 </head>
 <body>
@@ -53,7 +53,7 @@
     <div class="shot" id="shotIn2" data-src="SUBIR 1 de 3/mural.jpg" data-w="1280" data-h="720"></div>
 
     <!-- 3. Los estudiantes de 8° básico: aparecen uno a uno y la cámara se aleja hasta ver a todo el curso -->
-    <div class="mosaic" id="mosaic" aria-hidden="true"><div class="mosaic__grid" id="mosaicGrid"></div></div>
+    <div class="mosaic" id="mosaic" aria-hidden="true"><div class="mosaic__grid" id="mosaicGrid"></div><div class="groups" id="groups"><p class="groups__cap" id="groupsCap">Nuestros octavos básicos</p></div></div>
 
     <div class="cine__vignette" id="cineVig"></div>
     <div class="cine__dim" id="cineDim"></div>
@@ -62,16 +62,16 @@
 
     <!-- 4. Bienvenida, frase por frase -->
     <div class="cine__welcome">
-      <div class="card" data-in="19.5" data-out="25.7">
+      <div class="card" data-in="36.6" data-out="42.8">
         <p class="card__pre split">Bienvenidos a la</p>
         <p class="card__title split">Ceremonia de Transición</p>
         <p class="card__gen split">8° básico 2026</p>
         <p class="card__date split">Martes 22 de diciembre</p>
       </div>
-      <div class="card" data-in="26.1" data-out="33.5">
+      <div class="card" data-in="43.2" data-out="50.6">
         <p class="card__text split">Hoy celebramos a nuestros octavos básicos, que terminan la enseñanza básica y continúan su camino en nuestro colegio, en el año en que cumplimos setenta años formando personas en Concepción.</p>
       </div>
-      <div class="card" data-in="33.9" data-out="41.5">
+      <div class="card" data-in="51.0" data-out="58.6">
         <p class="card__text split">Los recibimos con orgullo y cariño, junto a sus familias y profesores, para celebrar lo aprendido y el comienzo de la enseñanza media.</p>
       </div>
     </div>
@@ -110,11 +110,11 @@
           <li class="step reveal"><span class="step__icon"><svg><use href="#i-users"/></svg></span><span class="step__body"><span class="step__n">1</span><span class="step__t">Ingreso de las y los estudiantes de 8° básico</span></span></li>
           <li class="step step--flag reveal"><span class="step__icon"><svg><use href="#i-chile"/></svg></span><span class="step__body"><span class="step__n">2</span><span class="step__t">Himno Nacional de Chile</span></span></li>
           <li class="step step--logo reveal"><span class="step__icon"><img src="escudo-linea.png" alt="" width="600" height="582"></span><span class="step__body"><span class="step__n">3</span><span class="step__t">Bienvenida de la Dirección</span></span></li>
-          <li class="step step--key reveal"><span class="step__icon"><svg><use href="#i-cap"/></svg></span><span class="step__body"><span class="step__n">4</span><span class="step__t">Entrega de licencias</span><span class="step__course">8° básico A</span><span class="step__teacher">Profesora jefe · <b>Ana Luisa Alvarado Pinto</b></span><span class="step__photo"><img src="8a.jpg" alt="Estudiantes de 8° básico A junto a su profesora jefe" width="1400" height="933" loading="lazy"></span></span></li>
+          <li class="step step--key reveal"><span class="step__icon"><svg><use href="#i-cap"/></svg></span><span class="step__body"><span class="step__n">4</span><span class="step__t">Entrega de licencias</span><span class="step__course">8° básico A</span><span class="step__teacher">Profesora jefe · <b>Ana Luisa Alvarado Pinto</b></span><span class="step__photo"><img src="8a.jpg" alt="Estudiantes de 8° básico A junto a su profesora jefe" width="1400" height="933" loading="lazy"><span class="step__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Ver en grande</span></span></span></li>
           <li class="step reveal"><span class="step__icon"><svg><use href="#i-vocal"/></svg></span><span class="step__body"><span class="step__n">5</span><span class="step__t">Palabras de despedida de estudiantes de 8° básico A</span></span></li>
           <li class="step reveal"><span class="step__icon"><svg><use href="#i-mic"/></svg></span><span class="step__body"><span class="step__n">6</span><span class="step__t">Palabras de despedida de la profesora jefe de 8° básico A</span></span></li>
           <li class="step reveal"><span class="step__icon"><svg><use href="#i-music"/></svg></span><span class="step__body"><span class="step__n">7</span><span class="step__t">Número artístico</span></span></li>
-          <li class="step step--key reveal"><span class="step__icon"><svg><use href="#i-cap"/></svg></span><span class="step__body"><span class="step__n">8</span><span class="step__t">Entrega de licencias</span><span class="step__course">8° básico B</span><span class="step__teacher">Profesora jefe · <b>Camila Elizabeth Labrín González</b></span><span class="step__photo"><img src="8b.jpg" alt="Estudiantes de 8° básico B junto a su profesora jefe" width="1400" height="1195" loading="lazy"></span></span></li>
+          <li class="step step--key reveal"><span class="step__icon"><svg><use href="#i-cap"/></svg></span><span class="step__body"><span class="step__n">8</span><span class="step__t">Entrega de licencias</span><span class="step__course">8° básico B</span><span class="step__teacher">Profesora jefe · <b>Camila Elizabeth Labrín González</b></span><span class="step__photo"><img src="8b.jpg" alt="Estudiantes de 8° básico B junto a su profesora jefe" width="1400" height="1195" loading="lazy"><span class="step__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Ver en grande</span></span></span></li>
           <li class="step reveal"><span class="step__icon"><svg><use href="#i-vocal"/></svg></span><span class="step__body"><span class="step__n">9</span><span class="step__t">Palabras de despedida de estudiantes de 8° básico B</span></span></li>
           <li class="step reveal"><span class="step__icon"><svg><use href="#i-mic"/></svg></span><span class="step__body"><span class="step__n">10</span><span class="step__t">Palabras de despedida de la profesora jefe de 8° básico B</span></span></li>
           <li class="step step--logo reveal"><span class="step__icon"><img src="escudo-linea.png" alt="" width="600" height="582"></span><span class="step__body"><span class="step__n">11</span><span class="step__t">Himno del colegio y despedida</span></span></li>
@@ -214,10 +214,13 @@
     ];
     // video: fachada, hall, pasillo y mural del colegio
     var CLIP_START = 3.6, CLIP_LEN = 10.13;
-    var TOTAL = 42.9;
+    var TOTAL = 60.0;
 
     // ---------- Mosaico de estudiantes ----------
-    var NPHOTOS = 52, M0 = 13.2, M_SPREAD = 4.2, M_ZOOM_END = 18.7;
+    // primero los alumnos de a 4 (para que cada familia vea bien al suyo) y luego el collage completo
+    var NPHOTOS = 52, PER_GROUP = 4, GS = 13.4, GD = 1.3;
+    var NGROUPS = Math.ceil(NPHOTOS / PER_GROUP);
+    var M0 = GS + NGROUPS * GD, M_SPREAD = 2.4, M_ZOOM_END = M0 + 4.0;
     var mosaic = document.getElementById('mosaic'), mgrid = document.getElementById('mosaicGrid');
     var tiles = [], mW = 0, mH = 0, mLayoutW = 0, mLayoutH = 0;
     var photoImgs = [];
@@ -254,12 +257,58 @@
       var maxd = 0; tiles.forEach(function (t) { if (t.d > maxd) maxd = t.d; });
       tiles.forEach(function (t) { t.t = M0 + 0.2 + (t.d / maxd) * M_SPREAD; });
     }
+    // ---------- Grupos de 4 alumnos ----------
+    var groupsEl = document.getElementById('groups'), groupsCap = document.getElementById('groupsCap');
+    var groups = [], gLayoutW = 0, gLayoutH = 0;
+    function layoutGroups(vw, vh) {
+      if (vw === gLayoutW && vh === gLayoutH) return;
+      gLayoutW = vw; gLayoutH = vh;
+      var gap = Math.round(Math.min(vw, vh) * 0.025) + 4, best = null;
+      [[2, 2], [4, 1]].forEach(function (o) {
+        var c = o[0], r = o[1];
+        var tw = Math.min((vw * 0.92 - (c - 1) * gap) / c, ((vh * 0.76 - (r - 1) * gap) / r) * 3 / 4);
+        if (!best || tw > best.tw) best = { c: c, tw: tw };
+      });
+      var tw0 = Math.floor(best.tw), th0 = Math.floor(best.tw * 4 / 3);
+      groups.forEach(function (g) { groupsEl.removeChild(g.el); }); groups = [];
+      for (var g = 0; g < NGROUPS; g++) {
+        var gel = document.createElement('div'); gel.className = 'group';
+        gel.style.width = (best.c * tw0 + (best.c - 1) * gap) + 'px'; gel.style.gap = gap + 'px';
+        var items = [];
+        for (var j = 0; j < PER_GROUP && g * PER_GROUP + j < NPHOTOS; j++) {
+          var te = document.createElement('div'); te.className = 'group__tile';
+          te.style.width = tw0 + 'px'; te.style.height = th0 + 'px';
+          var ti = document.createElement('img'); ti.src = photoImgs[g * PER_GROUP + j]; ti.alt = '';
+          te.appendChild(ti); gel.appendChild(te); items.push(te);
+        }
+        groupsEl.appendChild(gel);
+        groups.push({ el: gel, items: items, s: GS + g * GD });
+      }
+    }
+    function renderGroups(t, vw, vh) {
+      layoutGroups(vw, vh);
+      groupsCap.style.opacity = (smooth(seg(t, GS - 0.3, GS + 0.4)) * (1 - seg(t, M0 - 0.3, M0 + 0.2))).toFixed(3);
+      for (var g = 0; g < groups.length; g++) {
+        var G = groups[g], vis = t > G.s - 0.05 && t < G.s + GD + 0.4;
+        G.el.style.visibility = vis ? 'visible' : 'hidden';
+        if (!vis) continue;
+        for (var j = 0; j < G.items.length; j++) {
+          var a = G.s + j * 0.09;
+          var pin = easeOut(seg(t, a, a + 0.42));
+          var pout = seg(t, G.s + GD - 0.08, G.s + GD + 0.25);
+          G.items[j].style.opacity = (pin * (1 - pout)).toFixed(3);
+          G.items[j].style.transform = 'translateY(' + ((1 - pin) * 26).toFixed(1) + 'px) scale(' + (0.92 + 0.08 * pin + 0.04 * pout).toFixed(4) + ')';
+        }
+      }
+    }
+
     function renderMosaic(t, vw, vh) {
       layoutMosaic(vw, vh);
-      mosaic.style.opacity = smooth(seg(t, M0 - 0.4, M0 + 0.5)).toFixed(3);
-      // la cámara parte cerca del centro y se aleja hasta mostrar a todo el curso completo
+      mosaic.style.opacity = smooth(seg(t, GS - 0.6, GS + 0.2)).toFixed(3);
+      renderGroups(t, vw, vh);
+      // el collage aparece después de los grupos y se aleja hasta mostrar a todo el curso
       var zp = smooth(seg(t, M0, M_ZOOM_END));
-      var z = 2.8 - 1.8 * zp;
+      var z = 2.2 - 1.2 * zp;
       mgrid.style.transform = 'translate(-50%,-50%) scale(' + z.toFixed(4) + ')';
       for (var i = 0; i < tiles.length; i++) {
         var p = clamp((t - tiles[i].t) / 0.5);
@@ -352,7 +401,7 @@
       renderMosaic(t, vw, vh);
 
       // 4. Bienvenida, frase por frase sobre el mosaico
-      dim.style.opacity = (0.3 * smooth(seg(t, 18.3, 19.5))).toFixed(3);
+      dim.style.opacity = (0.3 * smooth(seg(t, 35.4, 36.6))).toFixed(3);
       cards.forEach(function (c) {
         var tin = +c.getAttribute('data-in'), tout = +c.getAttribute('data-out');
         c.classList.toggle('on', t >= tin && t < tout);
@@ -360,7 +409,7 @@
       });
 
       // 5. Fundido hacia el programa
-      dark.style.opacity = smooth(seg(t, 41.8, 42.8)).toFixed(3);
+      dark.style.opacity = smooth(seg(t, 58.9, 59.9)).toFixed(3);
       bar.style.transform = 'scaleX(' + clamp(t / TOTAL).toFixed(4) + ')';
     }
 
@@ -484,6 +533,37 @@
     replay.addEventListener('click', play);
     play();
   })();
+  </script>
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Foto del curso">
+    <button class="lightbox__close" id="lightboxClose" type="button" aria-label="Cerrar">&times;</button>
+    <div class="lightbox__scroll" id="lightboxScroll"><img id="lightboxImg" alt=""></div>
+    <p class="lightbox__hint">Toca la foto para acercarla · usa ✕ para volver al programa</p>
+  </div>
+  <script>
+    (function () {
+      var lb = document.getElementById('lightbox'), img = document.getElementById('lightboxImg');
+      var sc = document.getElementById('lightboxScroll');
+      function close() { lb.hidden = true; lb.classList.remove('is-zoom'); document.body.style.overflow = ''; }
+      document.querySelectorAll('.step__photo').forEach(function (ph) {
+        ph.addEventListener('click', function () {
+          var im = ph.querySelector('img');
+          img.src = im.currentSrc || im.src; img.alt = im.alt;
+          lb.hidden = false; document.body.style.overflow = 'hidden';
+        });
+      });
+      img.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var r = img.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+        lb.classList.toggle('is-zoom');
+        if (lb.classList.contains('is-zoom')) {
+          sc.scrollLeft = fx * sc.scrollWidth - sc.clientWidth / 2;
+          sc.scrollTop = fy * sc.scrollHeight - sc.clientHeight / 2;
+        }
+      });
+      sc.addEventListener('click', function (e) { if (e.target === sc) close(); });
+      document.getElementById('lightboxClose').addEventListener('click', close);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) close(); });
+    })();
   </script>
 </body>
 </html>
