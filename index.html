@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#0b1530">
   <title>Ceremonia de Transición 8° básico 2026 - Colegio Marina de Chile</title>
   <meta name="description" content="Programa de la ceremonia de transición de 8° básico 2026 del Colegio Marina de Chile. Martes 22 de diciembre, 17:30 horas.">
-  <link rel="icon" href="img/logo.webp">
-  <link rel="apple-touch-icon" href="img/logo.webp">
-  <link rel="preload" as="image" href="img/logo.webp">
-  <link rel="preload" as="image" href="img/fachada.jpg">
-  <link rel="preload" as="image" href="img/mural.jpg">
+  <link rel="icon" href="logo.webp">
+  <link rel="apple-touch-icon" href="logo.webp">
+  <link rel="preload" as="image" href="logo.webp">
+  <link rel="preload" as="image" href="fachada.jpg">
+  <link rel="preload" as="image" href="mural.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100,400;100,500;100,600;125,300;125,400&display=swap" rel="stylesheet">
@@ -43,22 +43,22 @@
     <!-- 2. Interior de día: el video va al fondo y visible (iPhone solo lo reproduce si está a la vista);
          encima, imágenes de respaldo que se apartan apenas el video empieza a avanzar -->
     <div class="clip" id="clip">
-      <video id="clipVideo" src="img/colegio.mp4" poster="img/fachada.jpg" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture></video>
+      <video id="clipVideo" src="colegio.mp4" poster="fachada.jpg" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture></video>
       <canvas id="clipCanvas"></canvas>
     </div>
 
     <!-- respaldo: fachada, entrada y hall del colegio -->
-    <div class="shot" id="shotDron" data-src="img/fachada.jpg" data-w="1280" data-h="720"></div>
-    <div class="shot" id="shotIn1" data-src="img/entrada.jpg" data-w="1280" data-h="720"></div>
-    <div class="shot" id="shotIn2" data-src="img/hall.jpg" data-w="1280" data-h="720"></div>
+    <div class="shot" id="shotDron" data-src="fachada.jpg" data-w="1280" data-h="720"></div>
+    <div class="shot" id="shotIn1" data-src="entrada.jpg" data-w="1280" data-h="720"></div>
+    <div class="shot" id="shotIn2" data-src="hall.jpg" data-w="1280" data-h="720"></div>
 
     <!-- 3. Termina en el mural del colegio -->
-    <div class="shot" id="shotSala" data-src="img/mural.jpg" data-w="1280" data-h="720"></div>
+    <div class="shot" id="shotSala" data-src="mural.jpg" data-w="1280" data-h="720"></div>
 
     <div class="cine__vignette" id="cineVig"></div>
     <div class="cine__dim" id="cineDim"></div>
 
-    <div class="cine__crest" id="cineCrest"><img src="img/logo.webp" alt=""></div>
+    <div class="cine__crest" id="cineCrest"><img src="logo.webp" alt=""></div>
 
     <!-- 4. Bienvenida, frase por frase -->
     <div class="cine__welcome">
@@ -83,9 +83,9 @@
 
   <!-- ================= PÁGINA ================= -->
   <header class="top" id="inicio">
-    <div class="top__bg" aria-hidden="true"><img src="img/fachada.jpg" alt=""></div>
+    <div class="top__bg" aria-hidden="true"><img src="fachada.jpg" alt=""></div>
     <div class="top__inner">
-      <div class="crest crest--top enter" style="--i:0"><img src="img/logo.webp" alt="Insignia del Colegio Marina de Chile, 70 años, Concepción 1956" width="1830" height="1774"></div>
+      <div class="crest crest--top enter" style="--i:0"><img src="logo.webp" alt="Insignia del Colegio Marina de Chile, 70 años, Concepción 1956" width="1830" height="1774"></div>
       <h1 class="top__title">
         <span class="enter" style="--i:1">Ceremonia de Transición</span>
         <span class="top__sub enter" style="--i:2">8° básico 2026</span>
@@ -109,21 +109,21 @@
         <ol class="steps">
           <li class="step reveal"><span class="step__icon"><svg><use href="#i-users"/></svg></span><span class="step__body"><span class="step__n">1</span><span class="step__t">Ingreso de las y los estudiantes de 8° básico</span></span></li>
           <li class="step step--flag reveal"><span class="step__icon"><svg><use href="#i-chile"/></svg></span><span class="step__body"><span class="step__n">2</span><span class="step__t">Himno Nacional de Chile</span></span></li>
-          <li class="step step--logo reveal"><span class="step__icon"><img src="img/escudo-linea.png" alt="" width="600" height="582"></span><span class="step__body"><span class="step__n">3</span><span class="step__t">Bienvenida de la Dirección</span></span></li>
-          <li class="step step--key reveal"><span class="step__icon"><svg><use href="#i-cap"/></svg></span><span class="step__body"><span class="step__n">4</span><span class="step__t">Entrega de licencias</span><span class="step__course">8° básico A</span><span class="step__teacher">Profesora jefe · <b>Ana Luisa Alvarado Pinto</b></span><span class="step__photo"><img src="img/8a.jpg" alt="Estudiantes de 8° básico A junto a su profesora jefe" width="1400" height="933" loading="lazy"></span></span></li>
+          <li class="step step--logo reveal"><span class="step__icon"><img src="escudo-linea.png" alt="" width="600" height="582"></span><span class="step__body"><span class="step__n">3</span><span class="step__t">Bienvenida de la Dirección</span></span></li>
+          <li class="step step--key reveal"><span class="step__icon"><svg><use href="#i-cap"/></svg></span><span class="step__body"><span class="step__n">4</span><span class="step__t">Entrega de licencias</span><span class="step__course">8° básico A</span><span class="step__teacher">Profesora jefe · <b>Ana Luisa Alvarado Pinto</b></span><span class="step__photo"><img src="8a.jpg" alt="Estudiantes de 8° básico A junto a su profesora jefe" width="1400" height="933" loading="lazy"></span></span></li>
           <li class="step reveal"><span class="step__icon"><svg><use href="#i-vocal"/></svg></span><span class="step__body"><span class="step__n">5</span><span class="step__t">Palabras de despedida de estudiantes de 8° básico A</span></span></li>
           <li class="step reveal"><span class="step__icon"><svg><use href="#i-mic"/></svg></span><span class="step__body"><span class="step__n">6</span><span class="step__t">Palabras de despedida de la profesora jefe de 8° básico A</span></span></li>
           <li class="step reveal"><span class="step__icon"><svg><use href="#i-music"/></svg></span><span class="step__body"><span class="step__n">7</span><span class="step__t">Número artístico</span></span></li>
-          <li class="step step--key reveal"><span class="step__icon"><svg><use href="#i-cap"/></svg></span><span class="step__body"><span class="step__n">8</span><span class="step__t">Entrega de licencias</span><span class="step__course">8° básico B</span><span class="step__teacher">Profesora jefe · <b>Camila Elizabeth Labrín González</b></span><span class="step__photo"><img src="img/8b.jpg" alt="Estudiantes de 8° básico B junto a su profesora jefe" width="1400" height="1195" loading="lazy"></span></span></li>
+          <li class="step step--key reveal"><span class="step__icon"><svg><use href="#i-cap"/></svg></span><span class="step__body"><span class="step__n">8</span><span class="step__t">Entrega de licencias</span><span class="step__course">8° básico B</span><span class="step__teacher">Profesora jefe · <b>Camila Elizabeth Labrín González</b></span><span class="step__photo"><img src="8b.jpg" alt="Estudiantes de 8° básico B junto a su profesora jefe" width="1400" height="1195" loading="lazy"></span></span></li>
           <li class="step reveal"><span class="step__icon"><svg><use href="#i-vocal"/></svg></span><span class="step__body"><span class="step__n">9</span><span class="step__t">Palabras de despedida de estudiantes de 8° básico B</span></span></li>
           <li class="step reveal"><span class="step__icon"><svg><use href="#i-mic"/></svg></span><span class="step__body"><span class="step__n">10</span><span class="step__t">Palabras de despedida de la profesora jefe de 8° básico B</span></span></li>
-          <li class="step step--logo reveal"><span class="step__icon"><img src="img/escudo-linea.png" alt="" width="600" height="582"></span><span class="step__body"><span class="step__n">11</span><span class="step__t">Himno del colegio y despedida</span></span></li>
+          <li class="step step--logo reveal"><span class="step__icon"><img src="escudo-linea.png" alt="" width="600" height="582"></span><span class="step__body"><span class="step__n">11</span><span class="step__t">Himno del colegio y despedida</span></span></li>
         </ol>
       </div>
     </section>
 
     <section class="farewell" id="despedida" aria-labelledby="cierre">
-      <div class="farewell__bg" aria-hidden="true"><img src="img/hall.jpg" alt=""></div>
+      <div class="farewell__bg" aria-hidden="true"><img src="hall.jpg" alt=""></div>
       <div class="farewell__glow" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
       <div class="wrap farewell__inner reveal">
         <h2 id="cierre">¡Buen viaje, 8° básico!</h2>
@@ -135,9 +135,9 @@
 
   <footer class="foot">
     <div class="foot__logos">
-      <img class="foot__escudo" src="img/escudo-linea.png" alt="Escudo del Colegio Marina de Chile" width="600" height="582">
+      <img class="foot__escudo" src="escudo-linea.png" alt="Escudo del Colegio Marina de Chile" width="600" height="582">
       <span class="foot__sep" aria-hidden="true"></span>
-      <img class="foot__slep" src="img/slep-blanco.png" alt="Servicio Local de Educación Pública Andalién Sur" width="735" height="400">
+      <img class="foot__slep" src="slep-blanco.png" alt="Servicio Local de Educación Pública Andalién Sur" width="735" height="400">
     </div>
     <p class="foot__name">Colegio Marina de Chile</p>
     <p class="foot__meta">Ceremonia de Transición · 8° básico 2026</p>
@@ -345,7 +345,7 @@
       for (var i = 0; i < NFRAMES; i++) {
         var im = new Image();
         im.decoding = 'async';
-        im.src = 'img/recorrido/f' + ('00' + (i + 1)).slice(-3) + '.jpg';
+        im.src = 'f' + ('00' + (i + 1)).slice(-3) + '.jpg';
         frames.push(im);
       }
     }
