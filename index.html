@@ -10,11 +10,11 @@
   <link rel="apple-touch-icon" href="logo.webp">
   <link rel="preload" as="image" href="logo.webp">
   <link rel="preload" as="image" href="fachada.jpg">
-  <link rel="preload" as="image" href="mural.jpg">
+  <link rel="preload" as="image" href="SUBIR 1 de 3/mural.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100,400;100,500;100,600;125,300;125,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="SUBIR 1 de 3/styles.css">
   <noscript><style>.cine, .skip { display: none !important; } .enter, .reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 </head>
 <body>
@@ -43,14 +43,14 @@
     <!-- 2. Interior de día: el video va al fondo y visible (iPhone solo lo reproduce si está a la vista);
          encima, imágenes de respaldo que se apartan apenas el video empieza a avanzar -->
     <div class="clip" id="clip">
-      <video id="clipVideo" src="colegio.mp4" poster="fachada.jpg" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture></video>
+      <video id="clipVideo" src="SUBIR 1 de 3/colegio.mp4" poster="fachada.jpg" muted playsinline webkit-playsinline preload="auto" disablepictureinpicture></video>
       <canvas id="clipCanvas"></canvas>
     </div>
 
     <!-- respaldo: fachada, entrada y hall del colegio -->
     <div class="shot" id="shotDron" data-src="fachada.jpg" data-w="1280" data-h="720"></div>
-    <div class="shot" id="shotIn1" data-src="entrada.jpg" data-w="1280" data-h="720"></div>
-    <div class="shot" id="shotIn2" data-src="hall.jpg" data-w="1280" data-h="720"></div>
+    <div class="shot" id="shotIn1" data-src="SUBIR 1 de 3/hall.jpg" data-w="1280" data-h="720"></div>
+    <div class="shot" id="shotIn2" data-src="SUBIR 1 de 3/mural.jpg" data-w="1280" data-h="720"></div>
 
     <!-- 3. Los estudiantes de 8° básico: aparecen uno a uno y la cámara se aleja hasta ver a todo el curso -->
     <div class="mosaic" id="mosaic" aria-hidden="true"><div class="mosaic__grid" id="mosaicGrid"></div></div>
@@ -62,16 +62,16 @@
 
     <!-- 4. Bienvenida, frase por frase -->
     <div class="cine__welcome">
-      <div class="card" data-in="24.6" data-out="30.8">
+      <div class="card" data-in="19.5" data-out="25.7">
         <p class="card__pre split">Bienvenidos a la</p>
         <p class="card__title split">Ceremonia de Transición</p>
         <p class="card__gen split">8° básico 2026</p>
         <p class="card__date split">Martes 22 de diciembre</p>
       </div>
-      <div class="card" data-in="31.2" data-out="38.6">
+      <div class="card" data-in="26.1" data-out="33.5">
         <p class="card__text split">Hoy celebramos a nuestros octavos básicos, que terminan la enseñanza básica y continúan su camino en nuestro colegio, en el año en que cumplimos setenta años formando personas en Concepción.</p>
       </div>
-      <div class="card" data-in="39.0" data-out="46.6">
+      <div class="card" data-in="33.9" data-out="41.5">
         <p class="card__text split">Los recibimos con orgullo y cariño, junto a sus familias y profesores, para celebrar lo aprendido y el comienzo de la enseñanza media.</p>
       </div>
     </div>
@@ -123,7 +123,7 @@
     </section>
 
     <section class="farewell" id="despedida" aria-labelledby="cierre">
-      <div class="farewell__bg" aria-hidden="true"><img src="hall.jpg" alt=""></div>
+      <div class="farewell__bg" aria-hidden="true"><img src="SUBIR 1 de 3/hall.jpg" alt=""></div>
       <div class="farewell__glow" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
       <div class="wrap farewell__inner reveal">
         <h2 id="cierre">¡Bienvenidos a la enseñanza media!</h2>
@@ -207,17 +207,17 @@
       return { el: el, img: img, w: w, h: h, p: P };
     }
     var shots = [
-      // respaldo si el teléfono no reproduce el video: dron, pasillo y techo rojo
-      makeShot('shotDron', { t0: 3.6,  t1: 9.8,  fin: 1.2, fout: 0, pan: true, from: 1.0, to: 1.2, fx0: 0.42, fx: 0.48, fy: 0.5 }),
-      makeShot('shotIn1',  { t0: 9.0,  t1: 12.8, fin: 0.8, fout: 0, pan: true, from: 1.0, to: 1.15, fx0: 0.5, fx: 0.5, fy: 0.5 }),
-      makeShot('shotIn2',  { t0: 12.2, t1: 19.2, fin: 0.7, fout: 0, pan: true, from: 1.0, to: 1.15, fx0: 0.5, fx: 0.5, fy: 0.5 })
+      // respaldo si el teléfono no carga ni el video ni los cuadros: fachada, hall y mural
+      makeShot('shotDron', { t0: 3.6,  t1: 7.4,  fin: 1.2, fout: 0, pan: true, from: 1.0, to: 1.2, fx0: 0.42, fx: 0.48, fy: 0.5 }),
+      makeShot('shotIn1',  { t0: 6.6,  t1: 10.6, fin: 0.8, fout: 0, pan: true, from: 1.0, to: 1.15, fx0: 0.5, fx: 0.5, fy: 0.5 }),
+      makeShot('shotIn2',  { t0: 9.8,  t1: 14.2, fin: 0.7, fout: 0, pan: true, from: 1.0, to: 1.15, fx0: 0.5, fx: 0.5, fy: 0.5 })
     ];
-    // video: fachada, acceso, hall y mural del colegio
-    var CLIP_START = 3.6, CLIP_LEN = 15.37;
-    var TOTAL = 48.0;
+    // video: fachada, hall, pasillo y mural del colegio
+    var CLIP_START = 3.6, CLIP_LEN = 10.13;
+    var TOTAL = 42.9;
 
     // ---------- Mosaico de estudiantes ----------
-    var NPHOTOS = 52, M0 = 18.3, M_SPREAD = 4.2, M_ZOOM_END = 23.8;
+    var NPHOTOS = 52, M0 = 13.2, M_SPREAD = 4.2, M_ZOOM_END = 18.7;
     var mosaic = document.getElementById('mosaic'), mgrid = document.getElementById('mosaicGrid');
     var tiles = [], mW = 0, mH = 0, mLayoutW = 0, mLayoutH = 0;
     var photoImgs = [];
@@ -225,28 +225,27 @@
     function layoutMosaic(vw, vh) {
       if (vw === mLayoutW && vh === mLayoutH) return;
       mLayoutW = vw; mLayoutH = vh;
-      // columnas que cubren la pantalla dejando lo menos posible fuera de cuadro
-      var best = null;
-      for (var c = 3; c <= 16; c++) {
+      // las 52 fotos completas dentro de la pantalla, a lo ancho y alto, lo más grandes posible
+      var gap = 3, pad = 6, best = null;
+      for (var c = 3; c <= 20; c++) {
         var r = Math.ceil(NPHOTOS / c);
-        var tw = Math.max(vw / c, vh / (r * 4 / 3));
-        var hidden = 1 - (vw * vh) / (c * tw * r * tw * 4 / 3);
-        if (!best || hidden < best.hidden) best = { c: c, r: r, tw: tw, hidden: hidden };
+        var tw = Math.min((vw - 2 * pad - (c - 1) * gap) / c, ((vh - 2 * pad - (r - 1) * gap) / r) * 3 / 4);
+        if (!best || tw > best.tw) best = { c: c, r: r, tw: tw };
       }
-      var n = best.c * best.r, gap = 3;
-      mW = best.c * best.tw; mH = best.r * best.tw * 4 / 3;
+      var tw0 = Math.floor(best.tw), th0 = Math.floor(best.tw * 4 / 3);
+      mW = best.c * tw0 + (best.c - 1) * gap; mH = best.r * th0 + (best.r - 1) * gap;
       mgrid.style.width = mW + 'px'; mgrid.style.height = mH + 'px';
-      mgrid.style.gridTemplateColumns = 'repeat(' + best.c + ', 1fr)';
       mgrid.style.gap = gap + 'px';
       mgrid.innerHTML = ''; tiles = [];
       var cx = (best.c - 1) / 2, cy = (best.r - 1) / 2;
-      // orden de las fotos: todas, y si sobran casillas se repiten algunas
-      var order = []; for (var i = 0; i < n; i++) order.push(i % NPHOTOS);
-      for (var k = 0; k < n; k++) {
+      var lastRow = best.r - 1, lastCount = NPHOTOS - lastRow * best.c;
+      for (var k = 0; k < NPHOTOS; k++) {
         var el = document.createElement('div'); el.className = 'mosaic__tile';
-        var im = document.createElement('img'); im.src = photoImgs[order[k]]; im.alt = '';
+        el.style.width = tw0 + 'px'; el.style.height = th0 + 'px';
+        var im = document.createElement('img'); im.src = photoImgs[k]; im.alt = '';
         el.appendChild(im); mgrid.appendChild(el);
-        var col = k % best.c, row = Math.floor(k / best.c);
+        var row = Math.floor(k / best.c), col = k % best.c;
+        if (row === lastRow) col += (best.c - lastCount) / 2;   // última fila centrada
         var d = Math.sqrt(Math.pow((col - cx) / best.c, 2) + Math.pow((row - cy) / best.r * 1.2, 2));
         // pseudoazar estable para que no aparezcan en anillos perfectos
         var jit = ((k * 9301 + 49297) % 233280) / 233280;
@@ -258,9 +257,9 @@
     function renderMosaic(t, vw, vh) {
       layoutMosaic(vw, vh);
       mosaic.style.opacity = smooth(seg(t, M0 - 0.4, M0 + 0.5)).toFixed(3);
-      // la cámara parte cerca del centro y se aleja hasta mostrar a todo el curso; luego avanza muy lento
+      // la cámara parte cerca del centro y se aleja hasta mostrar a todo el curso completo
       var zp = smooth(seg(t, M0, M_ZOOM_END));
-      var z = 2.6 - 1.6 * zp + 0.06 * seg(t, M_ZOOM_END, TOTAL);
+      var z = 2.8 - 1.8 * zp;
       mgrid.style.transform = 'translate(-50%,-50%) scale(' + z.toFixed(4) + ')';
       for (var i = 0; i < tiles.length; i++) {
         var p = clamp((t - tiles[i].t) / 0.5);
@@ -353,7 +352,7 @@
       renderMosaic(t, vw, vh);
 
       // 4. Bienvenida, frase por frase sobre el mosaico
-      dim.style.opacity = (0.55 * smooth(seg(t, 23.4, 24.6))).toFixed(3);
+      dim.style.opacity = (0.3 * smooth(seg(t, 18.3, 19.5))).toFixed(3);
       cards.forEach(function (c) {
         var tin = +c.getAttribute('data-in'), tout = +c.getAttribute('data-out');
         c.classList.toggle('on', t >= tin && t < tout);
@@ -361,7 +360,7 @@
       });
 
       // 5. Fundido hacia el programa
-      dark.style.opacity = smooth(seg(t, 46.9, 47.9)).toFixed(3);
+      dark.style.opacity = smooth(seg(t, 41.8, 42.8)).toFixed(3);
       bar.style.transform = 'scaleX(' + clamp(t / TOTAL).toFixed(4) + ')';
     }
 
@@ -390,7 +389,7 @@
     // Si lo bloquea (iPhone con ahorro de batería, Android con ahorro de datos), el mismo recorrido
     // se muestra como una secuencia de cuadros, que ningún teléfono bloquea. Sin botones.
     var mode = 'probe';           // 'probe' | 'video' | 'frames'
-    var FPS = 12, NFRAMES = 184, frames = [];
+    var FPS = 20, NFRAMES = 203, frames = [];
     var canvas = document.getElementById('clipCanvas'), ctx = canvas.getContext('2d');
     function useFrames() {
       if (mode === 'frames') return;
@@ -400,7 +399,7 @@
       for (var i = 0; i < NFRAMES; i++) {
         var im = new Image();
         im.decoding = 'async';
-        im.src = 'f' + ('00' + (i + 1)).slice(-3) + '.jpg';
+        im.src = (i < 90 ? 'SUBIR 1 de 3/' : i < 180 ? 'SUBIR 2 de 3/' : 'SUBIR 3 de 3/') + 'f' + ('00' + (i + 1)).slice(-3) + '.jpg';
         frames.push(im);
       }
     }
@@ -424,18 +423,29 @@
     // por si el video se queda detenido al llegar su turno
     video.addEventListener('stalled', function () { if (!videoLive) useFrames(); });
 
+    function frameReady(j) { return frames[j] && frames[j].complete && frames[j].naturalWidth; }
     function drawFrame(t, vw, vh) {
-      var idx = Math.floor((t - CLIP_START) * FPS);
-      if (idx < 0 || idx >= NFRAMES) return false;
+      var pos = (t - CLIP_START) * FPS;
+      var idx = Math.floor(pos);
+      if (idx < 0) return false;
+      if (idx >= NFRAMES) idx = NFRAMES - 1;
       var im = null;
-      for (var j = idx; j >= 0 && j > idx - 24; j--) { if (frames[j] && frames[j].complete && frames[j].naturalWidth) { im = frames[j]; break; } }
+      for (var j = idx; j >= 0 && j > idx - 24; j--) { if (frameReady(j)) { im = frames[j]; break; } }
       if (!im) return false;
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
       var cw = Math.round(vw * dpr), ch = Math.round(vh * dpr);
       if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
       var s = Math.max(cw / im.naturalWidth, ch / im.naturalHeight);
-      var dw = im.naturalWidth * s, dh = im.naturalHeight * s;
-      ctx.drawImage(im, (cw - dw) * 0.45, (ch - dh) / 2, dw, dh);
+      var dw = im.naturalWidth * s, dh = im.naturalHeight * s, dx = (cw - dw) * 0.45, dy = (ch - dh) / 2;
+      ctx.globalAlpha = 1;
+      ctx.drawImage(im, dx, dy, dw, dh);
+      // fundido entre un cuadro y el siguiente para que el avance se vea continuo
+      var nx = idx + 1, frac = pos - idx;
+      if (im === frames[idx] && nx < NFRAMES && frac > 0.02 && frameReady(nx)) {
+        ctx.globalAlpha = frac;
+        ctx.drawImage(frames[nx], dx, dy, dw, dh);
+        ctx.globalAlpha = 1;
+      }
       return true;
     }
 
