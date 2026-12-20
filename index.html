@@ -52,8 +52,8 @@
     <div class="shot" id="shotIn1" data-src="entrada.jpg" data-w="1280" data-h="720"></div>
     <div class="shot" id="shotIn2" data-src="hall.jpg" data-w="1280" data-h="720"></div>
 
-    <!-- 3. Termina en el mural del colegio -->
-    <div class="shot" id="shotSala" data-src="mural.jpg" data-w="1280" data-h="720"></div>
+    <!-- 3. Los estudiantes de 8° básico: aparecen uno a uno y la cámara se aleja hasta ver a todo el curso -->
+    <div class="mosaic" id="mosaic" aria-hidden="true"><div class="mosaic__grid" id="mosaicGrid"></div></div>
 
     <div class="cine__vignette" id="cineVig"></div>
     <div class="cine__dim" id="cineDim"></div>
@@ -62,17 +62,17 @@
 
     <!-- 4. Bienvenida, frase por frase -->
     <div class="cine__welcome">
-      <div class="card" data-in="21.8" data-out="28.0">
+      <div class="card" data-in="24.6" data-out="30.8">
         <p class="card__pre split">Bienvenidos a la</p>
         <p class="card__title split">Ceremonia de Transición</p>
         <p class="card__gen split">8° básico 2026</p>
         <p class="card__date split">Martes 22 de diciembre</p>
       </div>
-      <div class="card" data-in="28.4" data-out="35.8">
-        <p class="card__text split">Hoy celebramos a nuestros octavos básicos, que cierran una etapa en el año en que nuestro colegio cumple setenta años formando personas en Concepción.</p>
+      <div class="card" data-in="31.2" data-out="38.6">
+        <p class="card__text split">Hoy celebramos a nuestros octavos básicos, que terminan la enseñanza básica y continúan su camino en nuestro colegio, en el año en que cumplimos setenta años formando personas en Concepción.</p>
       </div>
-      <div class="card" data-in="36.2" data-out="43.8">
-        <p class="card__text split">Los recibimos con orgullo y cariño, junto a sus familias y profesores, para celebrar lo aprendido y el paso a la enseñanza media.</p>
+      <div class="card" data-in="39.0" data-out="46.6">
+        <p class="card__text split">Los recibimos con orgullo y cariño, junto a sus familias y profesores, para celebrar lo aprendido y el comienzo de la enseñanza media.</p>
       </div>
     </div>
 
@@ -126,9 +126,9 @@
       <div class="farewell__bg" aria-hidden="true"><img src="hall.jpg" alt=""></div>
       <div class="farewell__glow" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
       <div class="wrap farewell__inner reveal">
-        <h2 id="cierre">¡Buen viaje, 8° básico!</h2>
+        <h2 id="cierre">¡Bienvenidos a la enseñanza media!</h2>
         <p>Gracias por acompañarnos en esta ceremonia.</p>
-        <p>Que lo aprendido en estas aulas los acompañe en la enseñanza media y en cada puerto que elijan. El Colegio Marina de Chile siempre será su casa.</p>
+        <p>Que lo aprendido en la enseñanza básica los impulse en esta nueva etapa. En el Colegio Marina de Chile los seguimos acompañando.</p>
       </div>
     </section>
   </main>
@@ -210,13 +210,65 @@
       // respaldo si el teléfono no reproduce el video: dron, pasillo y techo rojo
       makeShot('shotDron', { t0: 3.6,  t1: 9.8,  fin: 1.2, fout: 0, pan: true, from: 1.0, to: 1.2, fx0: 0.42, fx: 0.48, fy: 0.5 }),
       makeShot('shotIn1',  { t0: 9.0,  t1: 12.8, fin: 0.8, fout: 0, pan: true, from: 1.0, to: 1.15, fx0: 0.5, fx: 0.5, fy: 0.5 }),
-      makeShot('shotIn2',  { t0: 12.2, t1: 18.4, fin: 0.7, fout: 0.9, pan: true, from: 1.0, to: 1.15, fx0: 0.5, fx: 0.5, fy: 0.5 }),
-      // termina en el mural del colegio (último cuadro del video)
-      makeShot('shotSala', { t0: 18.5, t1: 45.2, fin: 0.5, fout: 0, pan: true, from: 1.0, to: 1.25, fx0: 0.5, fx: 0.42, fy: 0.5 })
+      makeShot('shotIn2',  { t0: 12.2, t1: 19.2, fin: 0.7, fout: 0, pan: true, from: 1.0, to: 1.15, fx0: 0.5, fx: 0.5, fy: 0.5 })
     ];
-    // video: el dron se acerca a la fachada, luego el pasillo y el techo rojo
+    // video: fachada, acceso, hall y mural del colegio
     var CLIP_START = 3.6, CLIP_LEN = 15.37;
-    var TOTAL = 45.2;
+    var TOTAL = 48.0;
+
+    // ---------- Mosaico de estudiantes ----------
+    var NPHOTOS = 52, M0 = 18.3, M_SPREAD = 4.2, M_ZOOM_END = 23.8;
+    var mosaic = document.getElementById('mosaic'), mgrid = document.getElementById('mosaicGrid');
+    var tiles = [], mW = 0, mH = 0, mLayoutW = 0, mLayoutH = 0;
+    var photoImgs = [];
+    for (var pi = 0; pi < NPHOTOS; pi++) { var pim = new Image(); pim.src = 'a' + ('0' + (pi + 1)).slice(-2) + '.jpg'; photoImgs.push(pim.src); }
+    function layoutMosaic(vw, vh) {
+      if (vw === mLayoutW && vh === mLayoutH) return;
+      mLayoutW = vw; mLayoutH = vh;
+      // columnas que cubren la pantalla dejando lo menos posible fuera de cuadro
+      var best = null;
+      for (var c = 3; c <= 16; c++) {
+        var r = Math.ceil(NPHOTOS / c);
+        var tw = Math.max(vw / c, vh / (r * 4 / 3));
+        var hidden = 1 - (vw * vh) / (c * tw * r * tw * 4 / 3);
+        if (!best || hidden < best.hidden) best = { c: c, r: r, tw: tw, hidden: hidden };
+      }
+      var n = best.c * best.r, gap = 3;
+      mW = best.c * best.tw; mH = best.r * best.tw * 4 / 3;
+      mgrid.style.width = mW + 'px'; mgrid.style.height = mH + 'px';
+      mgrid.style.gridTemplateColumns = 'repeat(' + best.c + ', 1fr)';
+      mgrid.style.gap = gap + 'px';
+      mgrid.innerHTML = ''; tiles = [];
+      var cx = (best.c - 1) / 2, cy = (best.r - 1) / 2;
+      // orden de las fotos: todas, y si sobran casillas se repiten algunas
+      var order = []; for (var i = 0; i < n; i++) order.push(i % NPHOTOS);
+      for (var k = 0; k < n; k++) {
+        var el = document.createElement('div'); el.className = 'mosaic__tile';
+        var im = document.createElement('img'); im.src = photoImgs[order[k]]; im.alt = '';
+        el.appendChild(im); mgrid.appendChild(el);
+        var col = k % best.c, row = Math.floor(k / best.c);
+        var d = Math.sqrt(Math.pow((col - cx) / best.c, 2) + Math.pow((row - cy) / best.r * 1.2, 2));
+        // pseudoazar estable para que no aparezcan en anillos perfectos
+        var jit = ((k * 9301 + 49297) % 233280) / 233280;
+        tiles.push({ el: el, d: d + jit * 0.18 });
+      }
+      var maxd = 0; tiles.forEach(function (t) { if (t.d > maxd) maxd = t.d; });
+      tiles.forEach(function (t) { t.t = M0 + 0.2 + (t.d / maxd) * M_SPREAD; });
+    }
+    function renderMosaic(t, vw, vh) {
+      layoutMosaic(vw, vh);
+      mosaic.style.opacity = smooth(seg(t, M0 - 0.4, M0 + 0.5)).toFixed(3);
+      // la cámara parte cerca del centro y se aleja hasta mostrar a todo el curso; luego avanza muy lento
+      var zp = smooth(seg(t, M0, M_ZOOM_END));
+      var z = 2.6 - 1.6 * zp + 0.06 * seg(t, M_ZOOM_END, TOTAL);
+      mgrid.style.transform = 'translate(-50%,-50%) scale(' + z.toFixed(4) + ')';
+      for (var i = 0; i < tiles.length; i++) {
+        var p = clamp((t - tiles[i].t) / 0.5);
+        var e = easeOut(p);
+        tiles[i].el.style.opacity = p.toFixed(3);
+        tiles[i].el.style.transform = 'scale(' + (1.3 - 0.3 * e).toFixed(4) + ')';
+      }
+    }
 
     var clamp = function (v) { return Math.max(0, Math.min(1, v)); };
     var seg = function (t, a, b) { return clamp((t - a) / (b - a)); };
@@ -297,8 +349,11 @@
 
       vig.style.opacity = seg(t, 4, 5.5).toFixed(3);
 
-      // 4. Bienvenida, frase por frase sobre la sala
-      dim.style.opacity = (0.5 * smooth(seg(t, 20.4, 21.8))).toFixed(3);
+      // 3b. Mosaico con los estudiantes
+      renderMosaic(t, vw, vh);
+
+      // 4. Bienvenida, frase por frase sobre el mosaico
+      dim.style.opacity = (0.55 * smooth(seg(t, 23.4, 24.6))).toFixed(3);
       cards.forEach(function (c) {
         var tin = +c.getAttribute('data-in'), tout = +c.getAttribute('data-out');
         c.classList.toggle('on', t >= tin && t < tout);
@@ -306,7 +361,7 @@
       });
 
       // 5. Fundido hacia el programa
-      dark.style.opacity = smooth(seg(t, 44.1, 45.1)).toFixed(3);
+      dark.style.opacity = smooth(seg(t, 46.9, 47.9)).toFixed(3);
       bar.style.transform = 'scaleX(' + clamp(t / TOTAL).toFixed(4) + ')';
     }
 

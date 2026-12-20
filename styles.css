@@ -445,3 +445,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--color-focus); o
 .step__photo img { display: block; width: 100%; height: auto; }
 .step__teacher { font-size: var(--text-s, 0.95rem); color: var(--color-ink-2, inherit); opacity: 0.9; }
 .step__teacher b { font-weight: 500; color: var(--color-ink, inherit); }
+
+/* ===== Mosaico de estudiantes (antes de la bienvenida) ===== */
+.mosaic { position: absolute; inset: 0; z-index: 3; overflow: hidden; opacity: 0; background: var(--color-night); }
+.mosaic__grid { position: absolute; left: 50%; top: 50%; display: grid; transform-origin: 50% 50%; will-change: transform; }
+.mosaic__tile { overflow: hidden; border-radius: 4px; opacity: 0; background: var(--color-paper-2); will-change: transform, opacity; }
+.mosaic__tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
