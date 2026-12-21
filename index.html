@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100,400;100,500;100,600;125,300;125,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <noscript><style>.cine, .skip { display: none !important; } .enter, .reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 </head>
@@ -53,7 +54,7 @@
     <div class="shot" id="shotIn2" data-src="SUBIR 1 de 3/mural.jpg" data-w="1280" data-h="720"></div>
 
     <!-- 3. Los estudiantes de 8° básico: aparecen uno a uno y la cámara se aleja hasta ver a todo el curso -->
-    <div class="mosaic" id="mosaic" aria-hidden="true"><div class="mosaic__grid" id="mosaicGrid"></div><div class="groups" id="groups"><p class="groups__cap" id="groupsCap">Nuestros octavos básicos</p></div></div>
+    <div class="mosaic" id="mosaic" aria-hidden="true"><div class="mosaic__grid" id="mosaicGrid"></div><div class="groups" id="groups"><div class="groups__cap" id="groupsCap"><span class="cap__kicker"><i></i>Generación 2026<i></i></span><span class="cap__title" id="capTitle">Nuestros octavos básicos</span></div></div></div>
 
     <div class="cine__vignette" id="cineVig"></div>
     <div class="cine__dim" id="cineDim"></div>
@@ -258,7 +259,7 @@
       tiles.forEach(function (t) { t.t = M0 + 0.2 + (t.d / maxd) * M_SPREAD; });
     }
     // ---------- Grupos de 4 alumnos ----------
-    var groupsEl = document.getElementById('groups'), groupsCap = document.getElementById('groupsCap');
+    var groupsEl = document.getElementById('groups'), groupsCap = document.getElementById('groupsCap'), capTitle = document.getElementById('capTitle');
     var groups = [], gLayoutW = 0, gLayoutH = 0;
     function layoutGroups(vw, vh) {
       if (vw === gLayoutW && vh === gLayoutH) return;
@@ -266,7 +267,7 @@
       var gap = Math.round(Math.min(vw, vh) * 0.025) + 4, best = null;
       [[2, 2], [4, 1]].forEach(function (o) {
         var c = o[0], r = o[1];
-        var tw = Math.min((vw * 0.92 - (c - 1) * gap) / c, ((vh * 0.76 - (r - 1) * gap) / r) * 3 / 4);
+        var tw = Math.min((vw * 0.92 - (c - 1) * gap) / c, ((vh * 0.66 - (r - 1) * gap) / r) * 3 / 4);
         if (!best || tw > best.tw) best = { c: c, tw: tw };
       });
       var tw0 = Math.floor(best.tw), th0 = Math.floor(best.tw * 4 / 3);
@@ -287,7 +288,12 @@
     }
     function renderGroups(t, vw, vh) {
       layoutGroups(vw, vh);
-      groupsCap.style.opacity = (smooth(seg(t, GS - 0.3, GS + 0.4)) * (1 - seg(t, M0 - 0.3, M0 + 0.2))).toFixed(3);
+      var capIn = smooth(seg(t, GS - 0.4, GS + 0.9));
+      groupsCap.style.opacity = (capIn * (1 - seg(t, M0 - 0.3, M0 + 0.2))).toFixed(3);
+      // el título entra desde abajo y sus letras se van juntando
+      capTitle.style.transform = 'translateY(' + ((1 - capIn) * 18).toFixed(1) + 'px)';
+      capTitle.style.letterSpacing = (0.14 * (1 - capIn) + 0.01).toFixed(3) + 'em';
+      capTitle.style.backgroundPosition = (100 - 100 * seg(t, GS, M0)).toFixed(1) + '% 50%';
       for (var g = 0; g < groups.length; g++) {
         var G = groups[g], vis = t > G.s - 0.05 && t < G.s + GD + 0.4;
         G.el.style.visibility = vis ? 'visible' : 'hidden';
